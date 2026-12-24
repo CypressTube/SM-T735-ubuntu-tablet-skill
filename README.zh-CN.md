@@ -11,6 +11,14 @@
 
 以下图片全部来自真实 **SM-T735** 平板，系统为 Ubuntu 26.04.1 / GNOME Shell 50.1 / Wayland，分辨率 2560×1600。发布前已做隐私筛查：不包含序列号、Wi‑Fi SSID、账号或浏览器资料。完整应用网格截图含非默认的已安装应用，因此这里只保留其底部 Dock 局部。
 
+### 当前桌面
+
+![SM-T735 当前紫红色吉祥物壁纸桌面](docs/images/current-desktop.png)
+
+*真实平板当前桌面截图（2560×1600）：干净的 GNOME 50 Wayland 桌面，仅保留默认的 `Home` 与 `Trash` 桌面图标；没有打开的窗口、通知、账号、Wi‑Fi 名称或第三方应用图标。*
+
+### 外观设置界面
+
 ![SM-T735 上的 GNOME 50 设置外观页](docs/images/desktop-appearance-ubuntu2604.png)
 
 *GNOME 50 桌面 — 设置 → 外观：暗色风格、强调色与壁纸选项，实机截图。*

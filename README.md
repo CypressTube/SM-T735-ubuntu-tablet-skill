@@ -12,6 +12,14 @@ An Ubuntu-on-microSD configuration, hardware-asset, theme, and AI Agent Skill pa
 
 All images below were captured from the physical **SM-T735** running Ubuntu 26.04.1 / GNOME Shell 50.1 / Wayland at 2560×1600. They were privacy-screened before publication: no serial number, Wi‑Fi SSID, account or browser data is shown. The full app-grid capture contained non-default installed apps, so only its bottom Dock strip is included.
 
+### Current desktop
+
+![Current SM-T735 desktop with purple mascot wallpaper](docs/images/current-desktop.png)
+
+*Current desktop capture from the real tablet (2560×1600): clean GNOME 50 Wayland desktop with only the default `Home` and `Trash` desktop icons. No windows, notifications, accounts, Wi‑Fi names or third-party app launchers are visible.*
+
+### Appearance settings view
+
 ![GNOME 50 Settings Appearance page on the SM-T735](docs/images/desktop-appearance-ubuntu2604.png)
 
 *GNOME 50 desktop — Settings → Appearance, dark style, accent colors and wallpaper choices. Real tablet screenshot.*
