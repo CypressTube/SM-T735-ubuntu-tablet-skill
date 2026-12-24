@@ -5,56 +5,54 @@ description: "SM-T735 ONLY — Samsung Galaxy Tab S7 FE LTE (SM-T735 / gts7xllit
 
 # SM-T735 ONLY — Samsung Galaxy Tab S7 FE LTE Ubuntu Tablet Skill
 
-> **型号是最重要的适用范围：仅 Samsung Galaxy Tab S7 FE LTE（SM-T735 / gts7xllite / SM7225 Snapdragon 750G / aarch64）。** 不要用于其他 SM-T73x/SM-T87x、5G/Wi‑Fi 衍生版或别的设备。写入内核模块、initramfs 或 systemd 调优前先核实硬件型号。
+> **The model is the most important restriction: Samsung Galaxy Tab S7 FE LTE only (SM-T735 / gts7xllite / SM7225 Snapdragon 750G / aarch64).** Do not apply to other SM-T73x/SM-T87x variants, 5G/Wi-Fi derivatives, or any other device. Verify hardware identity before writing kernel modules, initramfs, or systemd tuning.
 
-这是一个面向 **Samsung Galaxy Tab S7 FE LTE / SM-T735（gts7xllite，aarch64）** 的运维技能包。目标系统是已能启动的 Ubuntu 26.04 LTS（GNOME 50，microSD ext4-loop 根文件系统）。它只包含通用配置、驱动源码和主题资产，不含任何真实设备的口令、Wi-Fi 配置、浏览器资料、账号或应用二进制。
+[简体中文说明](SKILL.zh-CN.md)
 
-## 何时使用
+Operational skill package for **Samsung Galaxy Tab S7 FE LTE / SM-T735 (gts7xllite, aarch64)** running Ubuntu 26.04 LTS on a microSD ext4-loop root (GNOME 50). It includes generic configuration, GPL driver source, validated version-locked binary modules, stock firmware assets, and themes. It contains no real device passwords, Wi-Fi configuration, browser data, accounts, or personal application inventory/binaries.
 
-- 检查平板 Ubuntu 的健康状态、I/O 压力、zram、失败服务或桌面卡顿。
-- 在新刷好的 T735 Ubuntu 根文件系统上应用持久化性能、触控和 Dock 配置。
-- 安装仓库 `themes/` 中的 GTK、GNOME Shell、图标与 Plank 主题到系统目录。
-- 排查 Firefox 启动极慢、zombie、GDM 退回登录界面或会话被 `systemd-oomd` 杀掉。
-- 为双系统启动或恢复流程编写/调整主机侧 ADB 脚本。
+## When to use
 
-## 安全边界
+- Inspect tablet Ubuntu health, I/O pressure, zram, failed units, or desktop stutter.
+- Apply persistent performance, touch, and Dock configuration to a newly flashed T735 Ubuntu root.
+- Install bundled GTK/GNOME Shell/icon/Plank themes under system directories.
+- Diagnose extremely slow Firefox startup, zombies, GDM fallback, or `systemd-oomd` killing the desktop session.
+- Adjust host-side ADB scripts for dual-boot or recovery.
 
-1. 先运行只读诊断 `sudo bash scripts/tablet/health-check.sh`，确认目标确实是 SM-T735 的 Ubuntu，而不是 Android、Windows 主机或其他设备。
-2. `apply-performance.sh` 会写入 `/etc`、启用 systemd 单元、屏蔽 oomd/GNOME Software/PackageKit/LocalSearch 自动后台，并把当前 `ubuntu` 会话设为稳定的 Yaru-dark/Yaru + 底部智能 Dock。只应在明确授权的目标平板上运行。
-3. `install-themes.sh` 只写 `/usr/share/themes`、`/usr/share/icons`、`/usr/share/plank/themes`，不应用个人 Wallpaper、浏览器主题或 KDE Latte 布局。
-4. 不要上传或提交：真实口令、`gho_`/`ghp_`/GitHub token、Wi-Fi 配置文件或 SSID、浏览器 profile/minidumps、Android 设备序列号、厂商 `persist/efs/modemst*` 备份、已安装应用清单/安装包。
-5. 本技能不代替备份。恢复脚本是主机侧工具，需要显式传入设备序列号和自己的原厂备份路径；仓库不附带真实分区备份镜像，也不提供可直接刷入的三星签名包。
-6. `drivers/prebuilt/`、`firmware/` 含真实可用的版本锁定驱动与固件资产，但 `health-check.sh` / `apply-performance.sh` **不会自动加载模块或刷写启动镜像**。使用前必须读 `drivers/README.md`：内核 vermagic 必须匹配且设备必须是 SM-T735。v20 boot 镜像只可恢复到已备份的 T735 `recovery`；不要覆盖 Android `boot`、用户数据或其他型号。
+## Safety boundaries
 
-## 直接调用
+1. Run the read-only `sudo bash scripts/tablet/health-check.sh` first. Confirm the target is SM-T735 Ubuntu, not Android, Windows, or another device.
+2. `apply-performance.sh` writes `/etc`, enables units, masks oomd/GNOME Software/PackageKit/LocalSearch background services, and sets the `ubuntu` session to stable Yaru-dark/Yaru with a bottom smart Dock. Run only on an authorized target tablet.
+3. `install-themes.sh` writes only `/usr/share/themes`, `/usr/share/icons`, and `/usr/share/plank/themes`; it does not apply personal wallpapers, browser themes, or KDE Latte layouts.
+4. Never upload or commit real passwords, `gho_`/`ghp_`/GitHub tokens, Wi-Fi profiles or SSIDs, browser profiles/minidumps, Android serial numbers, vendor `persist`/`efs`/`modemst*` backups, or personal installed-app lists/packages.
+5. This skill does not replace backups. Host restore helpers require explicit serial and private stock-backup path; the repository does not include personal partition dumps or signed Samsung flashing packages.
+6. `drivers/prebuilt/` and `firmware/` are real, version-locked hardware assets. The health check, performance script, and theme installer **do not automatically load modules or flash a boot image**. Read `drivers/README.md` first; vermagic must match and the device must be SM-T735. The v20 boot image may only be restored to the backed-up SM-T735 `recovery`; never overwrite Android `boot`, user data, or another model.
 
-对运行中的目标平板（本地 shell 或通过受控 SSH）：
+## Direct invocation
 
 ```bash
-# 1. 只读体检
+# 1. Read-only health check
 bash scripts/tablet/health-check.sh
 
-# 2. 持久化低 RAM/低 I/O、触控、Dock、防 oomd 误杀（需 root）
+# 2. Persistent low-RAM/low-I/O, touch, Dock, and oomd safeguard (root)
 sudo bash scripts/tablet/apply-performance.sh
 
-# 3. 将全部主题/图标安装到系统目录并生成有效图标缓存（需 root）
+# 3. Install all themes/icons under system directories with valid caches (root)
 sudo bash scripts/tablet/install-themes.sh
 ```
 
-通过串口/SSH 的 AI Agent 应先读 `references/operations.md`，根据健康检查输出选择动作。需要理解硬件为什么需要这些配置时读 `references/architecture.md`；完整历史验证记录在 `references/verification-log.zh-CN.md`。
+Read `references/operations.md` for Agent procedures and troubleshooting. Read `references/architecture.md` for hardware/config rationale and `drivers/README.md` for the implemented-feature matrix. The full delivery history is archived as Chinese in `references/verification-log.zh-CN.md`.
 
-## 环境变量
+## Environment variables
 
-- `S7FE_SKIP_THEME_PROFILE=1`：`apply-performance.sh` 只应用性能/服务修复，不重置 GNOME 外观与 Dock。
-- `S7FE_NO_RESTART=1`：不尝试 `systemctl restart gdm3`；适合无法短暂中断图形会话时。之后的显示/会话改动在重新登录或重启后生效。
-- `S7FE_ALLOW_UNSUPPORTED=1`：允许脚本在非 aarch64/非 SM-T735 环境演练；默认拒绝不匹配的硬件。
+- `S7FE_SKIP_THEME_PROFILE=1`: apply performance/service fixes only; do not reset GNOME appearance or Dock.
+- `S7FE_NO_RESTART=1`: skip `systemctl restart gdm3` when interrupting the graphical session is not acceptable; changes take effect after next login/reboot.
+- `S7FE_ALLOW_UNSUPPORTED=1`: allow a non-aarch64/unrecognized target for dry staging; mismatched hardware is refused by default.
 
-## 安装为 Agent Skill
-
-将仓库克隆到一个 Agent 可读取的技能目录即可，例如：
+## Install as an Agent Skill
 
 ```bash
 git clone https://github.com/CypressTube/SM-T735-ubuntu-tablet-skill.git ~/.agents/skills/sm-t735-ubuntu-tablet
 ```
 
-Agent 读取根目录 `SKILL.md` 后，按上文三个入口调用脚本即可；不需要人工复制散落的配置文件。
+The Agent reads the root `SKILL.md` and invokes the three scripts above; no manual copying of scattered configuration is required. English is the default documentation language; Chinese versions use `*.zh-CN.md`.

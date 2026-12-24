@@ -1,66 +1,67 @@
-# SM-T735（Samsung Galaxy Tab S7 FE LTE）Ubuntu Tablet Skill
+# SM-T735 (Samsung Galaxy Tab S7 FE LTE) Ubuntu Tablet Skill
 
-> **⚠️ 型号限定：仅适用于 Samsung Galaxy Tab S7 FE LTE（SM-T735 / gts7xllite / Snapdragon 750G / aarch64）。**
-> 不适用于其他三星型号、其他平板或手机；脚本会拒绝非 aarch64/无法识别的设备，除非显式覆盖。应用驱动或调优前请先核对硬件型号，**型号不符请勿刷写或套用**。
+> **WARNING — MODEL RESTRICTION: intended ONLY for the Samsung Galaxy Tab S7 FE LTE (SM-T735 / gts7xllite / Snapdragon 750G / aarch64).** Do not use these binaries or instructions with other Samsung models, other tablets, or phones. The scripts refuse unrecognized/non-aarch64 targets unless explicitly overridden. **Do not flash or apply them to a different model.**
 
-面向 **Samsung Galaxy Tab S7 FE LTE（SM-T735 / gts7xllite，aarch64）** 的 Ubuntu-on-microSD 配置、主题与 AI Agent 技能包。仓库根目录的 [`SKILL.md`](SKILL.md) 遵循 Agent Skills 的 `SKILL.md` + `scripts/references/assets` 组织方式；克隆到 Agent 的技能目录后，AI 可直接读取说明并调用幂等脚本，不需要人工逐项复制配置。
+[简体中文](README.zh-CN.md) · **English**
 
-> 这是一个已能启动的 T735 Ubuntu 系统的**安装后配置、修复与主题技能**，不是三星官方固件，也不包含 Android 分区备份或可直接刷入的签名镜像。刷机/恢复属于高风险硬件操作，本技能不会自动执行。
+An Ubuntu-on-microSD configuration, hardware-asset, theme, and AI Agent Skill package for **Samsung Galaxy Tab S7 FE LTE (SM-T735)**. The root [`SKILL.md`](SKILL.md) follows the Agent Skills `SKILL.md` + `scripts/references/assets` layout. Clone the repository into an Agent's skills directory, and the AI can read the instructions and call idempotent scripts directly.
 
-## 能直接做什么
+> This is a **post-install tuning, repair, theming, and hardware-reference skill** for an already bootable SM-T735 Ubuntu system. It is not Samsung firmware. Automatic partition flashing/restoration is intentionally not performed.
+
+## Direct usage
 
 ```bash
-# 只读体检：OS/架构/服务/zram/压力/失败单元/主题/触控与Dock
+# Read-only inspection: OS/arch/services/zram/pressure/failed units/themes/touch/Dock
 bash scripts/tablet/health-check.sh
 
-# 需要 root：持久化低 I/O、zram、防 oomd 误杀、关闭后台扫描、GNOME 外观与 Dock
+# Root required: persistent low-I/O and zram tuning, oomd safeguard, disable background scans, GNOME touch/Dock
 sudo bash scripts/tablet/apply-performance.sh
 
-# 需要 root：全部主题/图标到 /usr/share，生成有效图标缓存
+# Root required: install bundled themes/icons system-wide and build valid icon caches
 sudo bash scripts/tablet/install-themes.sh
 ```
 
-- 全部脚本可重复运行，配置来源与实机验证见 [`references/architecture.md`](references/architecture.md) 和 [`references/verification-log.zh-CN.md`](references/verification-log.zh-CN.md)。
-- AI 操作步骤与故障分流见 [`references/operations.md`](references/operations.md)。
-- 将仓库克隆到 `~/.agents/skills/sm-t735-ubuntu-tablet` 等技能搜索目录，Agent 会在需要时自动读取 `SKILL.md`。
+- Config sources and real-device validation: [`references/architecture.md`](references/architecture.md) and the archived [`references/verification-log.zh-CN.md`](references/verification-log.zh-CN.md) (Chinese historical log).
+- AI procedures and troubleshooting table: [`references/operations.md`](references/operations.md).
+- Hardware implementation status and binary safety: [`drivers/README.md`](drivers/README.md).
+- Chinese documentation: [`README.zh-CN.md`](README.zh-CN.md), [`SKILL.zh-CN.md`](SKILL.zh-CN.md).
 
-## 包含的内容
+## Repository contents
 
-| 路径 | 内容 |
+| Path | Purpose |
 |---|---|
-| `SKILL.md` | Agent 可发现的技能元数据、入口、安全边界和环境变量 |
-| `scripts/tablet/` | 健康检查、持久化优化、系统级主题安装 |
-| `scripts/host/` | 主机侧 Android ADB 重启/恢复 PowerShell 脚本；设备序列号必须由调用者传入 |
-| `system/` | journald 内存日志、zram、tmpfs `/tmp`、ext4 挂载调优、modem/DIAG 单元、initramfs 与 boot 辅助脚本 |
-| `drivers/README.md` | **已实现功能矩阵**：Wi‑Fi、触控、显示、存储、电量计、GPU 与未完成项 |
-| `drivers/himax-v20/` | GPL-2.0 Himax 触摸驱动移植源码 |
-| `drivers/prebuilt/` | 实机验证的 Himax v20 触摸模块、WCN3990 Wi‑Fi 模块依赖集、电量计/lz4 模块与 diag-router/rmtfs 用户态程序，版本与内核锁定 |
-| `firmware/` | Stock T735 vendor 固件压缩归档，以及 v20 可启动内核/initramfs 镜像（仅 SM-T735，高风险资产） |
-| `android/` | 双系统启动切换器的最小 Android Java 源码与 Manifest |
-| `themes/` | 原始主题/图标归档以及旧 7z/zip 的可移植 tar.xz 转换；Numix Pack 只选择性安装主题和图标 |
-| `references/` | 架构说明、Agent 操作手册、脱敏交付记录、第三方许可提示 |
-| `tests/validate-repo.sh` | 文本泄漏模式、脚本语法、归档路径安全检查 |
+| `SKILL.md` | Agent-discoverable metadata, entry points, safety boundaries, environment variables |
+| `scripts/tablet/` | Health check, persistent performance/oomd repair, system-wide theme installer |
+| `scripts/host/` | Host-side Android ADB reboot/recovery PowerShell helpers; device serial and backup path must be supplied by caller |
+| `system/` | journald volatile logging, zram, tmpfs `/tmp`, ext4 mount tuning, modem/DIAG units, initramfs and boot helpers |
+| `drivers/README.md` | **Implemented-feature matrix**: Wi-Fi, touch, display, storage, fuel gauge, GPU and incomplete items |
+| `drivers/himax-v20/` | GPL-2.0 Himax touch-driver port source |
+| `drivers/prebuilt/` | Validated Himax v20 touch module, WCN3990 Wi-Fi module dependency set, power/lz4 modules, diag-router/rmtfs userspace binaries; kernel-version locked |
+| `drivers/SHA256SUMS` | SHA-256 manifest for published binaries and firmware |
+| `firmware/` | Stock T735 vendor firmware archive and the v20 bootable kernel/initramfs image (SM-T735 only; high-risk asset) |
+| `themes/` | Original theme/icon archives plus portable tar.xz conversions of legacy 7z/zip; Numix Pack is installed selectively |
+| `android/` | Minimal Android Java source and manifest for the dual-boot target switcher |
+| `references/` | Architecture, Agent runbook, licenses and sanitized delivery log |
+| `tests/validate-repo.sh` | Static secret pattern, script syntax and archive traversal checks |
 
-## 关键修复与优化（已在同型号实机验证）
+## Key fixes and tuning verified on SM-T735
 
-- **Firefox 启动卡死根因**：3.3GB RAM + microSD 上，`systemd-oomd` 因内存压力杀掉整个 `org.gnome.Shell@ubuntu.service`，Firefox 随后崩溃留下 zombie。技能停止并 mask oomd（内核 OOM 兜底保留），把 `vm.swappiness` 从过激的100降为60，并禁用 GNOME Software/PackageKit/LocalSearch 自动后台。预热后 Firefox 约8秒出现完整进程树；稳定后主进程瞬时 CPU≈2.5%。
-- **主题**：当前 `themes/` 归档可还原 BlueSky-Dark、Numix/Numix-Dark、GNOME Professional、TST Semi-Transparent 与 Colloid、Orchis、Orchis-Purple、Flat-Remix、Layan、Mojave，共 **47 套**自定义主题目录；图标9套，含 Papirus 三变体、Deepin-Plus-Dark、UOS、旧 Numix 图标。全部系统级 `/usr/share`，不在个人 home。早期版本曾安装 U8.DARK/U8SUB，但该归档不在当前资产集中，本仓库不重新分发；实机也不再启用它们。
-- **触控/桌面**：稳定 Yaru-dark/Yaru，保留动画，关闭误触热角，自然滚动/轻触，Dock 底部且仅全屏隐藏；旧的 U8/Dark 主题不兼容问题不明目启用。修复后需要时重启 GDM 清掉崩溃会话。
-- **低写**：journald 仅内存且 `ReadKMsg=no`；`/tmp` 256MiB tmpfs；ext4 `noatime,nodiratime,commit=60`；zram lz4 1.5GiB。
+- **Firefox startup freeze root cause:** with 3.3 GiB RAM and microSD storage, `systemd-oomd` killed the entire `org.gnome.Shell@ubuntu.service` under memory pressure; Firefox then crashed and left zombies. The skill masks oomd (kernel OOM fallback remains), lowers `vm.swappiness` from an aggressive 100 to 60, and disables automatic GNOME Software/PackageKit/LocalSearch background work. After warm-up Firefox reached a complete process tree in about 8 seconds and settled around 2.5% instantaneous main-process CPU.
+- **Themes:** the current `themes/` archive set installs **47 custom theme directories** — BlueSky-Dark, Numix/Numix-Dark, GNOME Professional, TST Semi-Transparent, Colloid variants, Orchis/Orchis-Purple variants, Flat-Remix, Layan and Mojave — and **9 icon themes** (Papirus, Papirus-Dark, Papirus-Light, Deepin-Plus-Dark, Uos-fulldistro-icons-Dark, PlataroNumix, SoftNumix, SoftNumixDark, SoftNumixLight), plus one Plank theme. Everything is installed under system-wide `/usr/share`, not a private home directory. U8.DARK/U8SUB were present in an earlier device state but are not in this repository's current archive set and are not redistributed or recommended.
+- **Touch/desktop:** stable Yaru-dark/Yaru, animations enabled, accidental hot corner disabled, natural scroll/tap-to-click enabled, Ubuntu Dock at bottom and hiding only in fullscreen. The old incompatible U8 shell theme is not activated. Restart GDM when needed to clear a crashed session.
+- **Low write amplification:** journald is volatile and `ReadKMsg=no`; `/tmp` is a 256 MiB tmpfs; ext4 uses `noatime,nodiratime,commit=60`; zram uses lz4 with 1.5 GiB virtual swap.
 
-## 明确不包含（隐私与体积）
+## Deliberately excluded (privacy and size)
 
-以下内容只在原开发工作区，不在本仓库，也不会被脚本提交：
+The following remain only in the private development workspace and are never committed:
 
-- 工作区 `out/` 的全部历史 rootfs/内核镜像、编译产物、安装包、应用二进制。它们约 8GB+，且 rootfs 含机器配置与个人应用数据。
-- `backups/` 的真实设备分区转储（含 `efs/persist/modemst*` 等敏感基带数据）、`tools/` 的第三方 Windows 刷机程序、`research/` 的第三方源码克隆。
-- **已安装的 Firefox/ChatGPT/Clash Verge/DeepSeek Harness 等个人应用、应用清单、订阅、API key、登录态、浏览器 profile、minidump、下载的 `.deb`。**本技能只发布 T735 的系统配置、已验证的硬件驱动/固件资产与主题，不捆绑个人应用。
-- 真实设备序列号、Wi-Fi SSID/密码、NetworkManager/dconf 私人配置、主机用户名与 GitHub token。
+- The original workspace `out/` historical rootfs/kernel images, build output, app packages and third-party research clones. They are roughly 8 GB+ and the rootfs contains machine configuration and personal application data.
+- Real device partition dumps (`backups/`, including `efs`, `persist`, `modemst*`), Windows flashing tools (`tools/`) and `research/` clones. Only the sanitized, selected T735 firmware archive, validated custom driver binaries and boot image are published under `firmware/` and `drivers/prebuilt/`.
+- **Personal installed applications such as Firefox, ChatGPT, Clash Verge Rev and DeepSeek Harness, installed-app inventory, subscriptions, API keys, login state, browser profiles, minidumps and downloaded `.deb` files.** This skill covers reproducible system configuration and validated hardware assets only.
+- Real device serial numbers, Wi-Fi SSIDs/passwords, NetworkManager/dconf private configuration, Windows username and GitHub tokens.
 
-历史记录中的少数设备/环境标识已替换为占位符；默认弱口令说明也已脱敏。原工作区文件保持不动。
+A few device/environment identifiers in the historical log were replaced with placeholders; default weak-password text was also sanitized. Original workspace files were left untouched.
 
-> 驱动/固件只针对同型号的自有设备维修研究，受原厂版权约束；预编译 `.ko` 只能加载到匹配的自定义内核。详细实现状态、哪些功能已验证/未完成、加载限制与校验见 [`drivers/README.md`](drivers/README.md)。
+## Drivers, firmware and licensing
 
-## 许可证
-
-原创脚本与文档为 MIT。主题/图标和 Himax 驱动源码保留各自归档/文件头中的上游许可证；详见 [`references/third-party.md`](references/third-party.md)。
+Prebuilt `.ko` modules are version-locked to the custom kernel `7.2.0-samsung-gts7xllite-gbc46d64b5198-dirty` and must not be loaded into a generic Ubuntu kernel or another model. The v20 boot image may only be restored to a backed-up `recovery` partition on an SM-T735. Stock firmware and vendor binaries remain under their owners' copyrights and are included only as a maintenance/research record for the owner's device. Original scripts/docs are MIT licensed. See [`LICENSE`](LICENSE), [`drivers/README.md`](drivers/README.md) and [`references/third-party.md`](references/third-party.md).
