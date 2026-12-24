@@ -32,3 +32,6 @@ secrets*
 # Published, version-locked hardware assets (explicit allowlist).
 !/drivers/prebuilt/**/*.ko
 !/drivers/prebuilt/**/*.ko.zst
+
+# Published SM-T735 recovery boot image only.
+!/firmware/boot/*.img.gz
