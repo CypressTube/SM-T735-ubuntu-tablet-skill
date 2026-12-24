@@ -18,7 +18,7 @@ for f in themes/*.tar themes/*.tar.xz themes/*.tar.gz; do
     echo "  OK $f"
 done
 echo "[4] required assets"
-for f in SKILL.md LICENSE themes/BlueSky-Dark.tar.xz themes/TST-Semi-Transparent.tar.xz themes/papirus-icon-theme-20250501.tar.gz system/etc/sysctl.d/80-s7fe-zram.conf scripts/tablet/apply-performance.sh scripts/tablet/install-themes.sh scripts/tablet/health-check.sh; do
+for f in SKILL.md LICENSE themes/BlueSky-Dark.tar.xz themes/TST-Semi-Transparent.tar.xz themes/papirus-icon-theme-20250501.tar.gz system/etc/sysctl.d/80-s7fe-zram.conf scripts/tablet/apply-performance.sh scripts/tablet/install-themes.sh scripts/tablet/health-check.sh docs/images/desktop-appearance-ubuntu2604.png docs/images/ubuntu-2604-about.png docs/images/system-details.png docs/images/ubuntu-dock-bottom.png; do
     [ -s "$f" ] && echo "  OK $f" || { echo "  MISSING $f"; fail=1; }
 done
 [ "$fail" = 0 ] || exit 1

@@ -2,6 +2,10 @@
 
 > **型号限定：仅 Samsung Galaxy Tab S7 FE LTE（SM-T735 / gts7xllite / SM7225 Snapdragon 750G / aarch64）。** 这些二进制带自定义内核 vermagic，不是通用 Ubuntu 驱动包，不可加载到其他内核或其他型号。以下状态来自本仓库对应的实机验证记录，不代表其他 ROM/内核版本。
 
+![真实 SM-T735 的系统详情截图](../docs/images/system-details.png)
+
+*参考验证期间真实 SM-T735 实拍：Ubuntu 26.04.1、GNOME Shell 50、Wayland 与自定义内核。版本锁定的模块只属于这一平台。*
+
 ## 一、实现状态总览
 
 | 功能 | 状态 | 实现位于仓库的什么位置 | 验证与限制 |

@@ -2,6 +2,10 @@
 
 > **MODEL RESTRICTION: Samsung Galaxy Tab S7 FE LTE only (SM-T735 / gts7xllite / SM7225 Snapdragon 750G / aarch64).** These binaries carry a custom kernel vermagic. They are not generic Ubuntu driver packages and must not be loaded on other kernels or models. The status below reflects validation on the reference device and kernel in this repository, not every ROM or kernel version.
 
+![SM-T735 System Details captured on the real tablet](../docs/images/system-details.png)
+
+*Real SM-T735 capture during reference validation: Ubuntu 26.04.1, GNOME Shell 50, Wayland and the custom kernel. This is the platform to which the version-locked modules belong.*
+
 [简体中文](README.zh-CN.md) · **English**
 
 ## 1. Implemented-feature matrix

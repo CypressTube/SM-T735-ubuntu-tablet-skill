@@ -8,6 +8,23 @@ An Ubuntu-on-microSD configuration, hardware-asset, theme, and AI Agent Skill pa
 
 > This is a **post-install tuning, repair, theming, and hardware-reference skill** for an already bootable SM-T735 Ubuntu system. It is not Samsung firmware. Automatic partition flashing/restoration is intentionally not performed.
 
+## Screenshots from the real SM-T735
+
+All images below were captured from the physical **SM-T735** running Ubuntu 26.04.1 / GNOME Shell 50.1 / Wayland at 2560×1600. They were privacy-screened before publication: no serial number, Wi‑Fi SSID, account or browser data is shown. The full app-grid capture contained non-default installed apps, so only its bottom Dock strip is included.
+
+![GNOME 50 Settings Appearance page on the SM-T735](docs/images/desktop-appearance-ubuntu2604.png)
+
+*GNOME 50 desktop — Settings → Appearance, dark style, accent colors and wallpaper choices. Real tablet screenshot.*
+
+| Ubuntu 26.04.1 — About | System Details |
+|:---:|:---:|
+| ![Ubuntu 26.04.1 LTS About page](docs/images/ubuntu-2604-about.png) | ![Hardware and software details](docs/images/system-details.png) |
+| Ubuntu 26.04.1 LTS, Cortex‑A77 ×2 + Kryo‑4XX‑Silver ×6, 3.3 GiB RAM, 63.5 GB disk capacity | gnome-shell 50, Wayland, kernel `7.2.0-samsung-gts7xllite-gbc46d64b5198-dirty` |
+
+<p align="center"><img src="docs/images/ubuntu-dock-bottom.png" width="470" alt="Bottom Ubuntu Dock with default icons, cropped from the real portal screenshot"></p>
+
+*Bottom Ubuntu Dock under the verified profile — cropped to default app icons only; the app inventory is not published.*
+
 ## Direct usage
 
 ```bash

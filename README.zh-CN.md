@@ -7,6 +7,23 @@
 
 > 这是一个已能启动的 T735 Ubuntu 系统的**安装后配置、修复与主题技能**，不是三星官方固件，也不包含 Android 分区备份或可直接刷入的签名镜像。刷机/恢复属于高风险硬件操作，本技能不会自动执行。
 
+## SM-T735 实机截图
+
+以下图片全部来自真实 **SM-T735** 平板，系统为 Ubuntu 26.04.1 / GNOME Shell 50.1 / Wayland，分辨率 2560×1600。发布前已做隐私筛查：不包含序列号、Wi‑Fi SSID、账号或浏览器资料。完整应用网格截图含非默认的已安装应用，因此这里只保留其底部 Dock 局部。
+
+![SM-T735 上的 GNOME 50 设置外观页](docs/images/desktop-appearance-ubuntu2604.png)
+
+*GNOME 50 桌面 — 设置 → 外观：暗色风格、强调色与壁纸选项，实机截图。*
+
+| Ubuntu 26.04.1 — 关于 | System Details |
+|:---:|:---:|
+| ![Ubuntu 26.04.1 LTS 关于页面](docs/images/ubuntu-2604-about.png) | ![硬件与软件详情](docs/images/system-details.png) |
+| Ubuntu 26.04.1 LTS、Cortex‑A77 ×2 + Kryo‑4XX‑Silver ×6、3.3 GiB RAM、63.5 GB 磁盘容量 | GNOME Shell 50、Wayland、内核 `7.2.0-samsung-gts7xllite-gbc46d64b5198-dirty` |
+
+<p align="center"><img src="docs/images/ubuntu-dock-bottom.png" width="470" alt="从实机 portal 截图裁剪的底部 Ubuntu Dock 默认图标"></p>
+
+*验证配置下的底部 Ubuntu Dock — 仅裁出默认应用图标，不公开个人已安装应用清单。*
+
 ## 能直接做什么
 
 ```bash
