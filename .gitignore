@@ -28,3 +28,7 @@ id_ed25519*
 known_hosts
 credentials*
 secrets*
+
+# Published, version-locked hardware assets (explicit allowlist).
+!/drivers/prebuilt/**/*.ko
+!/drivers/prebuilt/**/*.ko.zst

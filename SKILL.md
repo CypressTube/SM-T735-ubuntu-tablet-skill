@@ -23,7 +23,8 @@ description: "SM-T735 ONLY — Samsung Galaxy Tab S7 FE LTE (SM-T735 / gts7xllit
 2. `apply-performance.sh` 会写入 `/etc`、启用 systemd 单元、屏蔽 oomd/GNOME Software/PackageKit/LocalSearch 自动后台，并把当前 `ubuntu` 会话设为稳定的 Yaru-dark/Yaru + 底部智能 Dock。只应在明确授权的目标平板上运行。
 3. `install-themes.sh` 只写 `/usr/share/themes`、`/usr/share/icons`、`/usr/share/plank/themes`，不应用个人 Wallpaper、浏览器主题或 KDE Latte 布局。
 4. 不要上传或提交：真实口令、`gho_`/`ghp_`/GitHub token、Wi-Fi 配置文件或 SSID、浏览器 profile/minidumps、Android 设备序列号、厂商 `persist/efs/modemst*` 备份、已安装应用清单/安装包。
-5. 本技能不代替备份。恢复脚本是主机侧工具，需要显式传入设备序列号和自己的原厂备份路径；仓库不附带签名固件或真实备份镜像。
+5. 本技能不代替备份。恢复脚本是主机侧工具，需要显式传入设备序列号和自己的原厂备份路径；仓库不附带真实分区备份镜像，也不提供可直接刷入的三星签名包。
+6. `drivers/prebuilt/`、`firmware/` 含真实可用的版本锁定驱动与固件资产，但 `health-check.sh` / `apply-performance.sh` **不会自动加载模块或刷写启动镜像**。使用前必须读 `drivers/README.md`：内核 vermagic 必须匹配且设备必须是 SM-T735。v20 boot 镜像只可恢复到已备份的 T735 `recovery`；不要覆盖 Android `boot`、用户数据或其他型号。
 
 ## 直接调用
 

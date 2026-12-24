@@ -32,7 +32,10 @@ sudo bash scripts/tablet/install-themes.sh
 | `scripts/tablet/` | 健康检查、持久化优化、系统级主题安装 |
 | `scripts/host/` | 主机侧 Android ADB 重启/恢复 PowerShell 脚本；设备序列号必须由调用者传入 |
 | `system/` | journald 内存日志、zram、tmpfs `/tmp`、ext4 挂载调优、modem/DIAG 单元、initramfs 与 boot 辅助脚本 |
-| `drivers/himax-v20/` | GPL-2.0 Himax 触摸驱动移植源码（不含编译 `.ko`） |
+| `drivers/README.md` | **已实现功能矩阵**：Wi‑Fi、触控、显示、存储、电量计、GPU 与未完成项 |
+| `drivers/himax-v20/` | GPL-2.0 Himax 触摸驱动移植源码 |
+| `drivers/prebuilt/` | 实机验证的 Himax v20 触摸模块、WCN3990 Wi‑Fi 模块依赖集、电量计/lz4 模块与 diag-router/rmtfs 用户态程序，版本与内核锁定 |
+| `firmware/` | Stock T735 vendor 固件压缩归档，以及 v20 可启动内核/initramfs 镜像（仅 SM-T735，高风险资产） |
 | `android/` | 双系统启动切换器的最小 Android Java 源码与 Manifest |
 | `themes/` | 原始主题/图标归档以及旧 7z/zip 的可移植 tar.xz 转换；Numix Pack 只选择性安装主题和图标 |
 | `references/` | 架构说明、Agent 操作手册、脱敏交付记录、第三方许可提示 |
@@ -51,10 +54,12 @@ sudo bash scripts/tablet/install-themes.sh
 
 - 工作区 `out/` 的全部历史 rootfs/内核镜像、编译产物、安装包、应用二进制。它们约 8GB+，且 rootfs 含机器配置与个人应用数据。
 - `backups/` 的真实设备分区转储（含 `efs/persist/modemst*` 等敏感基带数据）、`tools/` 的第三方 Windows 刷机程序、`research/` 的第三方源码克隆。
-- **已安装的 Firefox/ChatGPT/Clash Verge/DeepSeek Harness 等个人应用、应用清单、订阅、API key、登录态、浏览器 profile、minidump、下载的 `.deb`。**本技能仅用于可复现的通用系统配置，不捆绑这些应用。
+- **已安装的 Firefox/ChatGPT/Clash Verge/DeepSeek Harness 等个人应用、应用清单、订阅、API key、登录态、浏览器 profile、minidump、下载的 `.deb`。**本技能只发布 T735 的系统配置、已验证的硬件驱动/固件资产与主题，不捆绑个人应用。
 - 真实设备序列号、Wi-Fi SSID/密码、NetworkManager/dconf 私人配置、主机用户名与 GitHub token。
 
 历史记录中的少数设备/环境标识已替换为占位符；默认弱口令说明也已脱敏。原工作区文件保持不动。
+
+> 驱动/固件只针对同型号的自有设备维修研究，受原厂版权约束；预编译 `.ko` 只能加载到匹配的自定义内核。详细实现状态、哪些功能已验证/未完成、加载限制与校验见 [`drivers/README.md`](drivers/README.md)。
 
 ## 许可证
 
