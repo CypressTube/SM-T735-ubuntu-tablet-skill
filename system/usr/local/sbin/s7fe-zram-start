@@ -1,0 +1,23 @@
+#!/bin/sh
+# Activate the built-in zram block device as compressed swap in RAM.
+set -eu
+modprobe lz4 2>/dev/null || true
+if [ ! -b /dev/zram0 ]; then
+    modprobe zram num_devices=1
+fi
+[ -b /dev/zram0 ]
+if ! grep -q '^/dev/zram0 ' /proc/swaps; then
+    if [ -r /sys/block/zram0/reset ]; then
+        # reset only a device that is not already in use as swap
+        echo 1 > /sys/block/zram0/reset || true
+    fi
+    if grep -qw lz4 /sys/block/zram0/comp_algorithm; then
+        echo lz4 > /sys/block/zram0/comp_algorithm
+    else
+        echo zstd > /sys/block/zram0/comp_algorithm
+    fi
+    # 1536 MiB virtual compressed swap; RAM is only consumed for stored pages.
+    echo 1610612736 > /sys/block/zram0/disksize
+    /usr/sbin/mkswap /dev/zram0 >/dev/null
+    /usr/sbin/swapon -p 100 /dev/zram0
+fi

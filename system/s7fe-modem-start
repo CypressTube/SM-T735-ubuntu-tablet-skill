@@ -1,0 +1,6 @@
+#!/bin/sh
+# Start the stock T735 modem firmware through the mainline PAS remoteproc.
+state=/sys/class/remoteproc/remoteproc1/state
+if [ -r "$state" ] && [ "$(cat "$state")" = offline ]; then
+    echo start > "$state"
+fi

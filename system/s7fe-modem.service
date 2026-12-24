@@ -1,0 +1,13 @@
+[Unit]
+Description=Start T735 modem DSP for WCN3990 WiFi and modem services
+After=systemd-modules-load.service qrtr-ns.service pd-mapper.service tqftpserv.service rmtfs.service diag-router.service
+Wants=qrtr-ns.service pd-mapper.service tqftpserv.service rmtfs.service diag-router.service
+ConditionPathExists=/sys/class/remoteproc/remoteproc1/state
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/sbin/s7fe-modem-start
+
+[Install]
+WantedBy=multi-user.target

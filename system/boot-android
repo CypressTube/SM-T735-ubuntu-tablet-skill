@@ -1,0 +1,6 @@
+#!/bin/sh
+# Leave Ubuntu and boot Android normally. The BCB was already cleared by the
+# Ubuntu initramfs, so this does not return to the recovery kernel.
+echo "Syncing and rebooting into Android..."
+sync
+exec systemctl reboot

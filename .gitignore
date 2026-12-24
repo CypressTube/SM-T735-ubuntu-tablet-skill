@@ -1,0 +1,30 @@
+# Local build outputs and machine-specific backups — never publish.
+/out/
+/backups/
+/tools/
+/research/
+/build/themes-stage/
+/build/themes-home/
+/publish/
+
+# Private/runtime artefacts.
+.env
+.env.*
+*.token
+*.log
+*.dmp
+*.img
+*.img.gz
+*.img.xz
+*.deb
+*.rpm
+*.AppImage
+*.ko
+*.ko.zst
+*.pyc
+__pycache__/
+id_rsa*
+id_ed25519*
+known_hosts
+credentials*
+secrets*

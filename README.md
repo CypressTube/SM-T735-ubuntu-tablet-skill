@@ -1,0 +1,61 @@
+# SM-T735（Samsung Galaxy Tab S7 FE LTE）Ubuntu Tablet Skill
+
+> **⚠️ 型号限定：仅适用于 Samsung Galaxy Tab S7 FE LTE（SM-T735 / gts7xllite / Snapdragon 750G / aarch64）。**
+> 不适用于其他三星型号、其他平板或手机；脚本会拒绝非 aarch64/无法识别的设备，除非显式覆盖。应用驱动或调优前请先核对硬件型号，**型号不符请勿刷写或套用**。
+
+面向 **Samsung Galaxy Tab S7 FE LTE（SM-T735 / gts7xllite，aarch64）** 的 Ubuntu-on-microSD 配置、主题与 AI Agent 技能包。仓库根目录的 [`SKILL.md`](SKILL.md) 遵循 Agent Skills 的 `SKILL.md` + `scripts/references/assets` 组织方式；克隆到 Agent 的技能目录后，AI 可直接读取说明并调用幂等脚本，不需要人工逐项复制配置。
+
+> 这是一个已能启动的 T735 Ubuntu 系统的**安装后配置、修复与主题技能**，不是三星官方固件，也不包含 Android 分区备份或可直接刷入的签名镜像。刷机/恢复属于高风险硬件操作，本技能不会自动执行。
+
+## 能直接做什么
+
+```bash
+# 只读体检：OS/架构/服务/zram/压力/失败单元/主题/触控与Dock
+bash scripts/tablet/health-check.sh
+
+# 需要 root：持久化低 I/O、zram、防 oomd 误杀、关闭后台扫描、GNOME 外观与 Dock
+sudo bash scripts/tablet/apply-performance.sh
+
+# 需要 root：全部主题/图标到 /usr/share，生成有效图标缓存
+sudo bash scripts/tablet/install-themes.sh
+```
+
+- 全部脚本可重复运行，配置来源与实机验证见 [`references/architecture.md`](references/architecture.md) 和 [`references/verification-log.zh-CN.md`](references/verification-log.zh-CN.md)。
+- AI 操作步骤与故障分流见 [`references/operations.md`](references/operations.md)。
+- 将仓库克隆到 `~/.agents/skills/sm-t735-ubuntu-tablet` 等技能搜索目录，Agent 会在需要时自动读取 `SKILL.md`。
+
+## 包含的内容
+
+| 路径 | 内容 |
+|---|---|
+| `SKILL.md` | Agent 可发现的技能元数据、入口、安全边界和环境变量 |
+| `scripts/tablet/` | 健康检查、持久化优化、系统级主题安装 |
+| `scripts/host/` | 主机侧 Android ADB 重启/恢复 PowerShell 脚本；设备序列号必须由调用者传入 |
+| `system/` | journald 内存日志、zram、tmpfs `/tmp`、ext4 挂载调优、modem/DIAG 单元、initramfs 与 boot 辅助脚本 |
+| `drivers/himax-v20/` | GPL-2.0 Himax 触摸驱动移植源码（不含编译 `.ko`） |
+| `android/` | 双系统启动切换器的最小 Android Java 源码与 Manifest |
+| `themes/` | 原始主题/图标归档以及旧 7z/zip 的可移植 tar.xz 转换；Numix Pack 只选择性安装主题和图标 |
+| `references/` | 架构说明、Agent 操作手册、脱敏交付记录、第三方许可提示 |
+| `tests/validate-repo.sh` | 文本泄漏模式、脚本语法、归档路径安全检查 |
+
+## 关键修复与优化（已在同型号实机验证）
+
+- **Firefox 启动卡死根因**：3.3GB RAM + microSD 上，`systemd-oomd` 因内存压力杀掉整个 `org.gnome.Shell@ubuntu.service`，Firefox 随后崩溃留下 zombie。技能停止并 mask oomd（内核 OOM 兜底保留），把 `vm.swappiness` 从过激的100降为60，并禁用 GNOME Software/PackageKit/LocalSearch 自动后台。预热后 Firefox 约8秒出现完整进程树；稳定后主进程瞬时 CPU≈2.5%。
+- **主题**：当前 `themes/` 归档可还原 BlueSky-Dark、Numix/Numix-Dark、GNOME Professional、TST Semi-Transparent 与 Colloid、Orchis、Orchis-Purple、Flat-Remix、Layan、Mojave，共 **47 套**自定义主题目录；图标9套，含 Papirus 三变体、Deepin-Plus-Dark、UOS、旧 Numix 图标。全部系统级 `/usr/share`，不在个人 home。早期版本曾安装 U8.DARK/U8SUB，但该归档不在当前资产集中，本仓库不重新分发；实机也不再启用它们。
+- **触控/桌面**：稳定 Yaru-dark/Yaru，保留动画，关闭误触热角，自然滚动/轻触，Dock 底部且仅全屏隐藏；旧的 U8/Dark 主题不兼容问题不明目启用。修复后需要时重启 GDM 清掉崩溃会话。
+- **低写**：journald 仅内存且 `ReadKMsg=no`；`/tmp` 256MiB tmpfs；ext4 `noatime,nodiratime,commit=60`；zram lz4 1.5GiB。
+
+## 明确不包含（隐私与体积）
+
+以下内容只在原开发工作区，不在本仓库，也不会被脚本提交：
+
+- 工作区 `out/` 的全部历史 rootfs/内核镜像、编译产物、安装包、应用二进制。它们约 8GB+，且 rootfs 含机器配置与个人应用数据。
+- `backups/` 的真实设备分区转储（含 `efs/persist/modemst*` 等敏感基带数据）、`tools/` 的第三方 Windows 刷机程序、`research/` 的第三方源码克隆。
+- **已安装的 Firefox/ChatGPT/Clash Verge/DeepSeek Harness 等个人应用、应用清单、订阅、API key、登录态、浏览器 profile、minidump、下载的 `.deb`。**本技能仅用于可复现的通用系统配置，不捆绑这些应用。
+- 真实设备序列号、Wi-Fi SSID/密码、NetworkManager/dconf 私人配置、主机用户名与 GitHub token。
+
+历史记录中的少数设备/环境标识已替换为占位符；默认弱口令说明也已脱敏。原工作区文件保持不动。
+
+## 许可证
+
+原创脚本与文档为 MIT。主题/图标和 Himax 驱动源码保留各自归档/文件头中的上游许可证；详见 [`references/third-party.md`](references/third-party.md)。

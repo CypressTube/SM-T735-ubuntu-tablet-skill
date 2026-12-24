@@ -1,0 +1,13 @@
+[Unit]
+Description=T735 zram compressed swap in RAM
+After=local-fs.target systemd-modules-load.service
+Before=multi-user.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/sbin/s7fe-zram-start
+ExecStop=/bin/sh -c 'grep -q "^/dev/zram0 " /proc/swaps && /usr/sbin/swapoff /dev/zram0 || true'
+
+[Install]
+WantedBy=multi-user.target

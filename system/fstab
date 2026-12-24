@@ -1,0 +1,3 @@
+# Root filesystem is an ext4 image stored on the microSD card and attached by
+# the T735 initramfs to /dev/loop0. No repartitioning of eMMC/UFS is involved.
+/dev/loop0  /  ext4  rw,relatime  0  0
