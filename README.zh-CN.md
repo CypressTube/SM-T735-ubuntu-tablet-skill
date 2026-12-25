@@ -5,11 +5,13 @@
 
 面向 **Samsung Galaxy Tab S7 FE LTE（SM-T735 / gts7xllite，aarch64）** 的 Ubuntu-on-microSD 配置、主题与 AI Agent 技能包。仓库根目录的 [`SKILL.md`](SKILL.md) 遵循 Agent Skills 的 `SKILL.md` + `scripts/references/assets` 组织方式；克隆到 Agent 的技能目录后，AI 可直接读取说明并调用幂等脚本，不需要人工逐项复制配置。
 
+> **桌面状态更新（2026-12-25）：参考平板现在默认使用 X11 上的 XFCE 4.20。** GNOME Shell 对 3.3 GiB RAM + microSD + zram 太重。`scripts/tablet/switch-to-xfce.sh` 安装精简 XFCE、强制 GDM 使用 Xorg 会话、把 `Session=xfce`/`XSession=xfce` 写入 AccountsService 的 `[User]` 段，并禁用 XFCE 用户会话里无关的 GNOME Evolution/localsearch/Software 自动启动，同时保留 IBus 与 keyring。GNOME 软件包仍保留以便回退。下方截图是切换前的 GNOME 50 验证基线；`apply-performance.sh` 中旧的 GNOME 外观/Dock 部分属于历史配置，XFCE 不需要它们。
+
 > 这是一个已能启动的 T735 Ubuntu 系统的**安装后配置、修复与主题技能**，不是三星官方固件，也不包含 Android 分区备份或可直接刷入的签名镜像。刷机/恢复属于高风险硬件操作，本技能不会自动执行。
 
 ## SM-T735 实机截图
 
-以下图片全部来自真实 **SM-T735** 平板，系统为 Ubuntu 26.04.1 / GNOME Shell 50.1 / Wayland，分辨率 2560×1600。发布前已做隐私筛查：不包含序列号、Wi‑Fi SSID、账号或浏览器资料。完整应用网格截图含非默认的已安装应用，因此这里只保留其底部 Dock 局部。
+以下图片全部来自真实 **SM-T735** 平板，是切换到 XFCE 之前拍摄的 Ubuntu 26.04.1 / GNOME Shell 50.1 / Wayland 验证基线，分辨率 2560×1600。发布前已做隐私筛查：不包含序列号、Wi‑Fi SSID、账号或浏览器资料。完整应用网格截图含非默认的已安装应用，因此这里只保留其底部 Dock 局部。
 
 ### 当前桌面
 

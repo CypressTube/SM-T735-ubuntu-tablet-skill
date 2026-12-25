@@ -6,11 +6,13 @@
 
 An Ubuntu-on-microSD configuration, hardware-asset, theme, and AI Agent Skill package for **Samsung Galaxy Tab S7 FE LTE (SM-T735)**. The root [`SKILL.md`](SKILL.md) follows the Agent Skills `SKILL.md` + `scripts/references/assets` layout. Clone the repository into an Agent's skills directory, and the AI can read the instructions and call idempotent scripts directly.
 
+> **Desktop status update (2026-12-25): the reference tablet now defaults to XFCE 4.20 on X11.** GNOME Shell was too heavy for 3.3 GiB RAM + microSD + zram. `scripts/tablet/switch-to-xfce.sh` installs the lean XFCE stack, forces GDM's Xorg session, writes `Session=xfce`/`XSession=xfce` in the `[User]` section of AccountsService, and disables GNOME Evolution/localsearch/Software autostarts while keeping IBus and keyring. GNOME packages remain installed for rollback. Screenshots below are the earlier GNOME 50 validation baseline; the old GNOME appearance/Dock sections of `apply-performance.sh` are legacy-profile options, not required for XFCE.
+
 > This is a **post-install tuning, repair, theming, and hardware-reference skill** for an already bootable SM-T735 Ubuntu system. It is not Samsung firmware. Automatic partition flashing/restoration is intentionally not performed.
 
 ## Screenshots from the real SM-T735
 
-All images below were captured from the physical **SM-T735** running Ubuntu 26.04.1 / GNOME Shell 50.1 / Wayland at 2560×1600. They were privacy-screened before publication: no serial number, Wi‑Fi SSID, account or browser data is shown. The full app-grid capture contained non-default installed apps, so only its bottom Dock strip is included.
+All images below were captured from the physical **SM-T735** running Ubuntu 26.04.1 / GNOME Shell 50.1 / Wayland at 2560×1600, before the XFCE migration. They were privacy-screened before publication: no serial number, Wi‑Fi SSID, account or browser data is shown. The full app-grid capture contained non-default installed apps, so only its bottom Dock strip is included.
 
 ### Current desktop
 

@@ -1,13 +1,17 @@
 ---
 name: sm-t735-ubuntu-tablet
-description: "SM-T735 ONLY — Samsung Galaxy Tab S7 FE LTE (SM-T735 / gts7xllite / Snapdragon 750G / aarch64) running Ubuntu 26.04 LTS on microSD. Diagnose, tune, theme, and repair: health checks, low-I/O and zram tuning, GNOME touch/dock/theme setup, system-wide theme/icon installation, and Firefox crashes or session kills caused by systemd-oomd. Do not apply to other tablet models."
+description: "SM-T735 ONLY — Samsung Galaxy Tab S7 FE LTE (SM-T735 / gts7xllite / Snapdragon 750G / aarch64) running Ubuntu 26.04 LTS on microSD. Default desktop is now lightweight XFCE 4.20 on X11 after GNOME lag; includes health checks, low-I/O/zram tuning, GNOME-to-XFCE migration, legacy GNOME/Yaru/Dock profile, system-wide theme install, and Firefox/systemd-oomd recovery. Do not apply to other tablet models."
 ---
 
 # SM-T735 ONLY — Samsung Galaxy Tab S7 FE LTE Ubuntu Tablet Skill
 
 > **型号是最重要的适用范围：仅 Samsung Galaxy Tab S7 FE LTE（SM-T735 / gts7xllite / SM7225 Snapdragon 750G / aarch64）。** 不要用于其他 SM-T73x/SM-T87x、5G/Wi‑Fi 衍生版或别的设备。写入内核模块、initramfs 或 systemd 调优前先核实硬件型号。
 
-这是一个面向 **Samsung Galaxy Tab S7 FE LTE / SM-T735（gts7xllite，aarch64）** 的运维技能包。目标系统是已能启动的 Ubuntu 26.04 LTS（GNOME 50，microSD ext4-loop 根文件系统）。它只包含通用配置、驱动源码和主题资产，不含任何真实设备的口令、Wi-Fi 配置、浏览器资料、账号或应用二进制。
+这是一个面向 **Samsung Galaxy Tab S7 FE LTE / SM-T735（gts7xllite，aarch64）** 的运维技能包。目标系统是已能启动的 Ubuntu 26.04 LTS（microSD ext4-loop 根文件系统）。**参考平板自 2026-12-25 起默认使用 XFCE 4.20 / X11；旧的 GNOME 50 配置对硬件太重，仅保留用于回退或历史主题调优。**它只包含通用配置、驱动源码和主题资产，不含任何真实设备的口令、Wi-Fi 配置、浏览器资料、账号或应用二进制。
+
+## 当前桌面：XFCE4（本机推荐）
+
+在现有 Ubuntu root 上运行 `sudo bash scripts/tablet/switch-to-xfce.sh`。脚本用 `--no-install-recommends` 安装 `xfce4`、`xfce4-terminal`、Whisker 菜单、notifyd、`xserver-xorg` 和 `xinit`；设置 GDM `WaylandEnable=false`、`DefaultSession=xfce` 与自动登录；将 `Session=xfce`、`XSession=xfce` 写入 AccountsService 的 `[User]` 段；并只在用户 `~/.config/autostart` 中隐藏 GNOME Evolution/localsearch/Software 自动启动项，保留 IBus 与 keyring。参考平板实测进入 `DESKTOP_SESSION=xfce`、`XDG_SESSION_TYPE=x11`，运行 `Xorg`、`xfce4-session`、`xfwm4`、`xfce4-panel`、`xfdesktop`，空闲时可用内存约1.9GiB、Swap几乎为零。脚本会重启 GDM，关闭当前图形会话。
 
 ## 何时使用
 

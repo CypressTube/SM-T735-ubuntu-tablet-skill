@@ -1,6 +1,6 @@
 ---
 name: sm-t735-ubuntu-tablet
-description: "SM-T735 ONLY — Samsung Galaxy Tab S7 FE LTE (SM-T735 / gts7xllite / Snapdragon 750G / aarch64) running Ubuntu 26.04 LTS on microSD. Diagnose, tune, theme, and repair: health checks, low-I/O and zram tuning, GNOME touch/dock/theme setup, system-wide theme/icon installation, and Firefox crashes or session kills caused by systemd-oomd. Do not apply to other tablet models."
+description: "SM-T735 ONLY — Samsung Galaxy Tab S7 FE LTE (SM-T735 / gts7xllite / Snapdragon 750G / aarch64) running Ubuntu 26.04 LTS on microSD. Default desktop is now lightweight XFCE 4.20 on X11 after GNOME lag; includes health checks, low-I/O/zram tuning, GNOME-to-XFCE migration, legacy GNOME/Yaru/Dock profile, system-wide theme install, and Firefox/systemd-oomd recovery. Do not apply to other tablet models."
 ---
 
 # SM-T735 ONLY — Samsung Galaxy Tab S7 FE LTE Ubuntu Tablet Skill
@@ -9,7 +9,11 @@ description: "SM-T735 ONLY — Samsung Galaxy Tab S7 FE LTE (SM-T735 / gts7xllit
 
 [简体中文说明](SKILL.zh-CN.md)
 
-Operational skill package for **Samsung Galaxy Tab S7 FE LTE / SM-T735 (gts7xllite, aarch64)** running Ubuntu 26.04 LTS on a microSD ext4-loop root (GNOME 50). It includes generic configuration, GPL driver source, validated version-locked binary modules, stock firmware assets, and themes. It contains no real device passwords, Wi-Fi configuration, browser data, accounts, or personal application inventory/binaries.
+Operational skill package for **Samsung Galaxy Tab S7 FE LTE / SM-T735 (gts7xllite, aarch64)** running Ubuntu 26.04 LTS on a microSD ext4-loop root. **The reference device defaults to XFCE 4.20 / X11 since 2026-12-25; the earlier GNOME 50 profile was too heavy for this hardware and remains installed only for rollback/legacy tuning.** It includes generic configuration, GPL driver source, validated version-locked binary modules, stock firmware assets, and themes. It contains no real device passwords, Wi-Fi configuration, browser data, accounts, or personal application inventory/binaries.
+
+## Current desktop: XFCE4 (recommended on this hardware)
+
+Run `sudo bash scripts/tablet/switch-to-xfce.sh` on the existing Ubuntu root. It installs `xfce4`, `xfce4-terminal`, Whisker menu, notifyd, `xserver-xorg`, and `xinit` with `--no-install-recommends`; sets GDM `WaylandEnable=false`, `DefaultSession=xfce`, and autologin; writes `Session=xfce` and `XSession=xfce` inside AccountsService `[User]`; and hides only GNOME Evolution/localsearch/Software autostart entries under the user's `~/.config/autostart`. IBus and keyring stay enabled. On the reference device this produced `DESKTOP_SESSION=xfce`, `XDG_SESSION_TYPE=x11`, running `Xorg`, `xfce4-session`, `xfwm4`, `xfce4-panel`, `xfdesktop`, with about 1.9 GiB available RAM and swap near zero at idle. Script restarts GDM and closes the current graphical session.
 
 ## When to use
 
@@ -31,6 +35,9 @@ Operational skill package for **Samsung Galaxy Tab S7 FE LTE / SM-T735 (gts7xlli
 ## Direct invocation
 
 ```bash
+# 0. Current lightweight desktop (root; restarts GDM)
+sudo bash scripts/tablet/switch-to-xfce.sh
+
 # 1. Read-only health check
 bash scripts/tablet/health-check.sh
 
